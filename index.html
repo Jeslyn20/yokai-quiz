@@ -39,7 +39,7 @@ main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
 <div class="lantern" aria-hidden="true"><i></i><i></i><i></i></div>
 
 <section id="start">
-<div class="pic" id="hostpic"><img src="img/host.jpg" alt="軟糖兔兔提著紅燈籠，歡迎大家來做測驗" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ph',textContent:'軟糖'}))"></div>
+<div class="pic" id="hostpic"><img src="img/host.jpg" alt="軟糖兔兔提著紅燈籠，歡迎大家來做測驗" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='host.jpg'}else this.replaceWith(Object.assign(document.createElement('span'),{className:'ph',textContent:'軟糖'}))"></div>
 <h1>你是哪隻臺灣妖怪？</h1>
 <p>我是軟糖！鬼月到了，土地公伯仔借我他的妖怪帳簿。回答 6 個小問題，看看你最像哪一位妖怪或神明吧～</p>
 <button class="go" id="btnStart">開始測驗</button>
@@ -141,7 +141,7 @@ const Q=[
 const $=id=>document.getElementById(id);
 const S=['start','q','res','all'];
 let st={step:-1,ans:[]};
-const pic=(k,el,alt)=>{el.textContent='';const i=new Image();i.alt=alt;i.src='img/'+k+'.jpg';i.onerror=()=>{const s=document.createElement('span');s.className='ph';s.textContent=M[k].n.slice(0,1);i.replaceWith(s)};el.append(i)};
+const pic=(k,el,alt)=>{el.textContent='';const i=new Image();i.alt=alt;let n=0;const src=['img/'+k+'.jpg',k+'.jpg','img/'+k+'.JPG',k+'.JPG'];i.onerror=()=>{if(++n<src.length){i.src=src[n];return}const s=document.createElement('span');s.className='ph';s.textContent=M[k].n.slice(0,1);i.replaceWith(s)};i.src=src[0];el.append(i)};
 function show(...ids){S.forEach(s=>$(s).classList.toggle('hide',!ids.includes(s)));window.scrollTo({top:0,behavior:'smooth'})}
 function ask(){
  const [t,o]=Q[st.step];
